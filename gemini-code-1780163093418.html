@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Riju!</title>
+    <style>
+        /* Base Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background Floating Hearts */
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 75, 110, 0.2);
+            animation: floatUp 15s linear infinite;
+            bottom: -50px;
+            transform: rotate(45deg);
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 75, 110, 0.2);
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: -10px; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Screen Slider Framework */
+        .window-container {
+            width: 90%;
+            max-width: 550px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .page-slider {
+            display: flex;
+            width: 500%; /* 5 pages total */
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .page {
+            width: 20%;
+            height: 100%;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Text Utilities */
+        h1, h2 {
+            color: #ff4b6e;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+        p {
+            color: #4a4a4a;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #ff2a54;
+        }
+
+        /* Interactive Elements */
+        .next-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.3);
+            transition: all 0.3s ease;
+        }
+        .next-btn:hover {
+            background: #ff2a54;
+            transform: scale(1.05);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .choice-btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-yes { background: #ff4b6e; color: white; box-shadow: 0 5px 15px rgba(255, 75, 110, 0.2); }
+        .btn-no { background: #e0e0e0; color: #555; }
+
+        /* CSS Animations / Illustrations */
+        /* 1. Teddy & Cake Asset Container */
+        .animation-box {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 20px;
+            height: 130px;
+            margin-bottom: 2rem;
+        }
+
+        /* Teddy Bear CSS Graphic */
+        .teddy {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: #b5835a;
+            border-radius: 50%;
+        }
+        .teddy::before, .teddy::after { /* Ears */
+            content: ''; position: absolute; width: 26px; height: 26px;
+            background: #b5835a; border-radius: 50%; top: -6px;
+        }
+        .teddy::before { left: -4px; }
+        .teddy::after { right: -4px; }
+        .teddy-face {
+            position: absolute; width: 34px; height: 26px; background: #ebd5bf;
+            border-radius: 50%; bottom: 12px; left: 23px;
+        }
+        .teddy-face::before, .teddy-face::after { /* Eyes */
+            content: ''; position: absolute; width: 6px; height: 6px;
+            background: #333; border-radius: 50%; top: -10px;
+        }
+        .teddy-face::before { left: -2px; }
+        .teddy-face::after { right: -2px; }
+
+        /* Birthday Cake CSS Graphic */
+        .cake {
+            position: relative;
+            width: 80px;
+            height: 60px;
+            background: #fbc4b7;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 4px solid #e5989b;
+        }
+        .cake::before { /* Frosting drip */
+            content: ''; position: absolute; width: 100%; height: 12px;
+            background: #ff4b6e; top: 0; border-radius: 10px 10px 5px 5px;
+        }
+        .candle {
+            position: absolute; width: 8px; height: 24px;
+            background: #ffe5ec; top: -24px; left: 36px;
+        }
+        .flame {
+            position: absolute; width: 8px; height: 12px; background: #ffb703;
+            border-radius: 50% 50% 20% 20%; top: -34px; left: 36px;
+            animation: flicker 0.6s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1) cubic-bezier(0.1, 1, 0.1, 1); opacity: 1; }
+        }
+
+        /* Romantic Couple Silhouette */
+        .couple-illustration {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(to top, #ff4b6e, #ffc2d1);
+            clip-path: heart; /* Fallback icon styling inside card */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Custom Audio Floating Note Layout */
+        .music-bar-container {
+            display: flex; gap: 4px; justify-content: center; margin-top: 1rem;
+        }
+        .bar {
+            width: 4px; height: 15px; background-color: #ff4b6e;
+            animation: bounce 0.6s ease-in-out infinite alternate;
+        }
+        .bar:nth-child(2) { animation-delay: 0.15s; }
+        .bar:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes bounce { 0% { height: 5px; } 100% { height: 25px; } }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="window-container">
+        <div class="page-slider" id="slider">
+            
+            <div class="page">
+                <h1>Hiiiiiiiiii babyyyyy !!!!</h1>
+                <p>Guess what! Today the most precious person of my life came into the world ❤️</p>
+                <button class="next-btn" onclick="moveToPage(1)">Click Here 👀</button>
+            </div>
+
+            <div class="page">
+                <div class="animation-box">
+                    <div class="teddy"><div class="teddy-face"></div></div>
+                    <div class="cake"><div class="candle"></div><div class="flame"></div></div>
+                </div>
+                <h2>To My Whole Universe...</h2>
+                <p>Riju, you are the absolute best thing that has ever happened to me. You are my safe haven, my happiest smile, and my deepest love. Words can never truly describe how deeply special you are to my heart, or how bright you make my life every single day.</p>
+                <button class="next-btn" onclick="moveToPage(2)">Next Page 💖</button>
+            </div>
+
+            <div class="page">
+                <h2>HEY HANDSOME !!</h2>
+                <p id="questionText">Would you allow me to celebrate your special day with you? 😊</p>
+                <div class="btn-group">
+                    <button class="choice-btn btn-yes" onclick="moveToPage(3)">Yes!</button>
+                    <button class="choice-btn btn-no" id="noBtn" onclick="handleNoButton()">No</button>
+                </div>
+            </div>
+
+            <div class="page">
+                <div class="couple-illustration">👩‍❤️‍👨</div>
+                <h2>YAYYYY! 🎉</h2>
+                <p>Let's make this day unforgettable! Sending you soft kisses, cozy hugs, and all the happiness in the world!</p>
+                
+                <div class="music-bar-container">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+                <p style="font-size: 0.9rem; font-style: italic; margin-top: 5px;">🎵 Happy Birthday to You... 🎵</p>
+                
+                <button class="next-btn" onclick="moveToPage(4)">Final Note 💌</button>
+            </div>
+
+            <div class="page">
+                <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">I LOVE YOU MY BABYY MY RIJU !!</h1>
+                <h2 style="font-size: 2rem; color: #ff2a54; animation: pulse 1.5s infinite;">HAPPY BIRTHDAY LOVEE 😍✨</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Generate floating background particle nodes dynamically
+        const backgroundContainer = document.getElementById('heartsBg');
+        for (let i = 0; i < 15; i++) {
+            const heartNode = document.createElement('div');
+            heartNode.className = 'heart';
+            heartNode.style.left = Math.random() * 100 + '%';
+            heartNode.style.animationDelay = Math.random() * 8 + 's';
+            heartNode.style.width = heartNode.style.height = Math.random() * 15 + 15 + 'px';
+            backgroundContainer.appendChild(heartNode);
+        }
+
+        // Slide Animation Matrix Controller
+        const slider = document.getElementById('slider');
+        function moveToPage(pageIndex) {
+            slider.style.transform = `translateX(-${pageIndex * 20}%)`;
+        }
+
+        // Logic Branch Tracking Matrix for the "No" Refusals
+        let rejectionAttemptsCount = 0;
+        const targetQuestionDisplay = document.getElementById('questionText');
+        const negativeResponseActionBtn = document.getElementById('noBtn');
+
+        function handleNoButton() {
+            rejectionAttemptsCount++;
+            if (rejectionAttemptsCount === 1) {
+                targetQuestionDisplay.innerHTML = `<span class="highlight">you can't reject meee Riju ❤️</span><br><br>Now ask nicely... would you allow me to celebrate your special day with you?`;
+            } else if (rejectionAttemptsCount >= 2) {
+                targetQuestionDisplay.innerHTML = `<span class="highlight">how dare you 😡!!!???</span><br><br>You have no choice left! Say YES! 😉`;
+                // Shrink the "No" button playfully to make it hard to hit again
+                negativeResponseActionBtn.style.transform = "scale(0.5)";
+                negativeResponseActionBtn.style.opacity = "0.5";
+            }
+        }
+    </script>
+</body>
+</html>
